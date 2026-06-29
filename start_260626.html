@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hellooooooooo Title</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: Verdana;
+        }
+
+        .background-container {
+            background-image: url('https://picsum.photos/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100%;
+            width: 100%;
+            
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content-box {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        #display-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #000000;
+            min-height: 60px; /* Prevents layout shifting when text changes */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 6px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-container">
+        
+        <div class="content-box">
+            
+            <p id="display-text">Press a button to display information</p>
+            
+            <div class="button-group">
+                <button onclick="showInfo(1)">Button 1</button>
+                <button onclick="showInfo(2)">Button 2</button>
+                <button onclick="showInfo(3)">Button 3</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function showInfo(buttonNumber) {
+            const textElement = document.getElementById('display-text');
+            
+            if (buttonNumber == 1) {
+                textElement.innerText = "You pressed Button 1! Here is some cool example text.";
+            } else if (buttonNumber == 2) {
+                textElement.innerText = "Button 2 activated. Did you know HTML stands for HyperText Markup Language?";
+            } else if (buttonNumber == 3) {
+                textElement.innerText = "Button 3 doesnt really do much, but it can still display this message!";
+            }
+        }
+    </script>
+
+</body>
+</html>
